@@ -1,0 +1,50 @@
+name: Aether
+options:
+  bundleIdPrefix: com.aether
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_ALLOWED: "NO"
+targets:
+  Aether:
+    type: application
+    platform: iOS
+    sources:
+      - path: Aether
+    info:
+      path: Aether/Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLName: com.aether.game.deeplink
+            CFBundleURLSchemes:
+              - aether
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aether.game
+        INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait"
+        INFOPLIST_KEY_UIStatusBarHidden: "YES"
+        INFOPLIST_KEY_UIRequiresFullScreen: "YES"
+        INFOPLIST_KEY_CFBundleDisplayName: "Aether"
+        GENERATE_INFOPLIST_FILE: "NO"
+        INFOPLIST_FILE: "Aether/Info.plist"
+  AetherTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: AetherTests
+    dependencies:
+      - target: Aether
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aether.game.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Aether.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Aether"
+        BUNDLE_LOADER: "$(TEST_HOST)"
